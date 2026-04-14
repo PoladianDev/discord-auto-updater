@@ -2,7 +2,7 @@
 
 Automatically fixes the **"Discord needs to update"** blocker on Arch Linux.
 
-Discord installed via the AUR sometimes lags behind the latest release. When it does, Discord refuses to open until you manually edit `build_info.json` to bump the version number. This script automates that — it runs in the background, checks the Discord update API, and patches the file for you before you ever open the app.
+Discord installed via the AUR sometimes lags behind the latest release. When it does, Discord refuses to open until you manually edit `build_info.json` to bump the version number. So that's why this script automates that as it runs in the background, checks the Discord update API, and patches the file for you before you ever open the app.
 
 ---
 
