@@ -1,0 +1,28 @@
+# discord-patch.service
+#
+# Runs discord-update-patch.sh as root so it can write to /opt/discord.
+# Triggered automatically by discord-patch.timer (on boot + every 6 hours).
+# You can also trigger it manually at any time:
+#   sudo systemctl start discord-patch.service
+#
+# To view logs after it runs:
+#   journalctl -t discord-patch
+
+[Unit]
+Description=Patch Discord build_info.json to bypass update nag (Arch Linux)
+# Wait for network before running so the API call can succeed
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+
+# Path where the script is installed (see README for install instructions)
+ExecStart=/usr/local/bin/discord-update-patch.sh
+
+# Must run as root to write to /opt/discord
+User=root
+
+# Light hardening — safe to leave as-is
+PrivateTmp=true
+NoNewPrivileges=true

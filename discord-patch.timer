@@ -1,0 +1,38 @@
+# discord-patch.timer
+#
+# Controls when discord-patch.service runs.
+# Default: 30 seconds after boot, then every 6 hours.
+#
+# To change how often it runs, edit OnUnitActiveSec.
+# Examples:
+#   OnUnitActiveSec=1h   → every hour
+#   OnUnitActiveSec=12h  → every 12 hours
+#   OnUnitActiveSec=24h  → once a day
+#
+# To change the boot delay, edit OnBootSec.
+# Examples:
+#   OnBootSec=10s  → 10 seconds after boot
+#   OnBootSec=2m   → 2 minutes after boot
+#
+# After editing, reload with:
+#   sudo systemctl daemon-reload
+#
+# To check when it last ran and when it will run next:
+#   systemctl status discord-patch.timer
+
+[Unit]
+Description=Periodically patch Discord build_info.json (Arch Linux)
+Requires=discord-patch.service
+
+[Timer]
+# How long after boot to run for the first time
+OnBootSec=30s
+
+# How often to run after that
+OnUnitActiveSec=6h
+
+# If the system was off when a run was scheduled, run it on next boot anyway
+Persistent=true
+
+[Install]
+WantedBy=timers.target
